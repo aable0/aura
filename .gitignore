@@ -1,0 +1,14 @@
+# build output
+/aura
+/aura-*
+
+# runtime data (jobs.json, push.json) and the default inbox
+/data/
+/inbox/
+
+# local configuration: real hosts, paths and secrets stay out of git
+deploy/aura.env
+deploy/deploy.env
+
+*.tmp
+.DS_Store

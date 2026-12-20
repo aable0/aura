@@ -1,0 +1,673 @@
+/* IBM Plex Mono (SIL OFL 1.1, see /static/fonts/OFL-IBMPlexMono.txt) is used
+   for the log and terminal only; latin + latin-ext subsets (covers ş ğ ı).
+   Everything else uses the platform UI font (SF on Apple devices, Segoe on
+   Windows, Roboto on Android, Noto Sans elsewhere), named explicitly so a
+   desktop that sets a monospace system-ui font does not turn the app mono. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/ibmplexmono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/ibmplexmono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/ibmplexmono-500-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/static/fonts/ibmplexmono-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ground: #1f1f1e;
+  --raised: #292928;
+  --sunk: #181817;
+  --line: #383836;
+  --text: #eeede9;
+  --soft: #a09e98;
+  --faint: #6f6d68;
+  --amber: #e8a33d;
+  --red: #e2675f;
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --pad: 1.25rem;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+::selection { background: #4a4943; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+[hidden] { display: none !important; }
+
+.err { color: var(--red); }
+
+.wordmark {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Buttons ------------------------------------------------------------- */
+
+.btn {
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover { background: #323230; }
+.btn:active { background: #3a3a37; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.btn.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ground);
+  font-weight: 600;
+}
+
+.btn.primary:hover { background: #ffffff; }
+
+.btn.quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--soft);
+  padding: 0 0.6rem;
+}
+
+.btn.quiet:hover { color: var(--text); background: var(--raised); }
+
+.btn.small { min-height: 2.15rem; padding: 0 0.75rem; font-size: 0.87rem; }
+.btn.quiet.small { padding: 0 0.5rem; }
+
+.btn.danger { color: var(--red); }
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+input:focus-visible { outline: none; }
+
+/* Inputs -------------------------------------------------------------- */
+
+input[type="text"],
+input[type="password"] {
+  font: inherit;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  color: var(--text);
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+input::placeholder { color: var(--faint); }
+input:focus { border-color: var(--soft); }
+
+/* iOS zooms the page when focusing a field under 16px; keep touch screens at 16px. */
+@media (pointer: coarse) {
+  input[type="text"],
+  input[type="password"],
+  .xterm .xterm-helper-textarea { font-size: 16px; }
+}
+
+/* App frame ----------------------------------------------------------- */
+
+.app {
+  height: 100dvh;
+  /* Home-screen app on iOS: keep everything below the status bar. */
+  padding-top: var(--safe-t);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.side {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--pad) calc(2rem + var(--safe-b));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  padding-bottom: 0.5rem;
+}
+
+.bar .btn { margin-right: -0.6rem; }
+
+.flag {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.flag.bad { background: var(--red); }
+
+/* Add box ------------------------------------------------------------- */
+
+.add {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  margin: 0 calc(-1 * var(--pad));
+  padding: 0.5rem var(--pad) 0.75rem;
+  background: var(--ground);
+}
+
+.add .btn { min-height: 2.75rem; }
+
+.add-status {
+  grid-column: 1 / -1;
+  font-size: 0.87rem;
+  color: var(--soft);
+}
+
+.add-status:empty { display: none; }
+
+.results {
+  grid-column: 1 / -1;
+  max-height: min(65vh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.results .empty { padding: 1rem; }
+
+.result {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+}
+
+.result + .result { border-top: 1px solid var(--line); }
+
+/* Covers -------------------------------------------------------------- */
+
+.cover {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 4px;
+  object-fit: cover;
+  background: var(--raised);
+  color: var(--soft);
+  font-weight: 600;
+  font-size: 1.1rem;
+  overflow: hidden;
+}
+
+/* Queue --------------------------------------------------------------- */
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: #3a2f1c;
+  color: #f3dcb6;
+  font-size: 0.9rem;
+}
+
+.notice.bad { background: #3d2220; color: #f4c7c3; }
+
+.group { margin-top: 1rem; }
+
+.group h2 {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--soft);
+  padding-bottom: 0.25rem;
+}
+
+.group h2 .n { color: var(--faint); font-weight: 500; margin-left: 0.2rem; }
+
+.empty {
+  margin-top: 2rem;
+  max-width: 26rem;
+  color: var(--soft);
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0.5rem;
+  margin: 0 -0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.job:hover { background: #262625; }
+.job.active { background: var(--raised); }
+.job:focus-visible { outline-offset: -2px; }
+
+.job .cover { grid-row: 1 / span 2; }
+.job-title, .job-sub { grid-column: 2; }
+
+.job-title,
+.result-title {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.job-sub,
+.result-sub {
+  font-size: 0.87rem;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.job-sub.amber, .state.amber { color: var(--amber); }
+.job-sub.red, .state.red { color: var(--red); }
+
+.job-end { grid-row: 1 / span 2; grid-column: 3; }
+
+.job .meter {
+  grid-column: 2 / -1;
+  margin-top: 0.4rem;
+}
+
+.meter {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--text);
+  transition: width 0.4s linear;
+}
+
+.more { margin-top: 0.75rem; }
+
+/* Detail -------------------------------------------------------------- */
+
+.detail {
+  display: none;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Covers and the log load in after the page: keep the top in place. */
+  overflow-anchor: none;
+  background: var(--ground);
+}
+
+.detail-empty {
+  display: none;
+  color: var(--faint);
+  padding: 2rem;
+  margin: auto;
+}
+
+.detail[data-empty] .detail-body { display: none; }
+
+.detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100%;
+  padding: 0.75rem var(--pad) calc(1.5rem + var(--safe-b));
+}
+
+.back { align-self: flex-start; margin-left: -0.6rem; }
+.back::before { content: "‹"; font-size: 1.3rem; line-height: 1; margin-top: -0.15rem; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.hero-cover .cover {
+  width: min(100%, 16rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  font-size: 4rem;
+}
+
+.hero-text { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+
+.hero h1 {
+  font-size: 1.6rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.sub { color: var(--soft); }
+.sub:empty { display: none; }
+
+.state { margin-top: 0.5rem; }
+
+.hero .meter { margin-top: 0.5rem; max-width: 24rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.actions:empty { display: none; }
+
+/* Beets question */
+
+.ask {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--raised);
+}
+
+.ask h2 { font-size: 1rem; font-weight: 600; }
+
+.ask-text {
+  margin-top: 0.3rem;
+  font-size: 0.87rem;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.cands { display: grid; gap: 0.4rem; margin-top: 0.9rem; }
+.cands:empty { display: none; }
+
+.cand {
+  font: inherit;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0 0.5rem;
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ground);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cand:hover, .cand.default { border-color: var(--soft); }
+.cand-n { color: var(--soft); font-variant-numeric: tabular-nums; }
+.cand-detail { grid-column: 2; font-size: 0.82rem; color: var(--soft); overflow-wrap: anywhere; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.choices:empty { display: none; }
+
+.ask-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.ask-form .btn { min-height: 2.75rem; }
+
+.ask-status { margin-top: 0.6rem; font-size: 0.87rem; color: var(--soft); }
+.ask-status:empty { display: none; }
+
+/* Log and terminal */
+
+.logbox, .term { display: flex; flex-direction: column; flex: none; }
+.logbox { flex: 1 0 auto; }
+
+.log-head, .term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.log-head h2, .term-head h2 { font-size: 0.87rem; font-weight: 600; color: var(--soft); }
+
+.log {
+  flex: 1;
+  min-height: 12rem;
+  max-height: 60vh;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  overflow: auto;
+  background: var(--sunk);
+  border-radius: 8px;
+  color: #cfcdc6;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+#terminal {
+  height: min(40vh, 18rem);
+  padding: 0.5rem;
+  background: var(--sunk);
+  border-radius: 8px;
+}
+
+.link-line {
+  font-size: 0.82rem;
+  color: var(--faint);
+  overflow-wrap: anywhere;
+}
+
+.link-line a { color: inherit; }
+
+/* Settings sheet ------------------------------------------------------ */
+
+dialog {
+  width: min(32rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ground);
+  color: var(--text);
+}
+
+dialog:focus { outline: none; }
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+
+.sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0.75rem 0.5rem 1.25rem;
+  background: var(--ground);
+}
+
+.sheet-head h2 { font-size: 1.1rem; font-weight: 700; }
+
+.sheet-group { padding: 0.5rem 1.25rem 0.75rem; }
+
+.sheet-group h3 {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--soft);
+  margin-bottom: 0.25rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 0;
+}
+
+.row + .row { border-top: 1px solid var(--line); }
+
+.row-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 12rem; }
+.row-value { font-size: 0.87rem; color: var(--soft); overflow-wrap: anywhere; }
+.row-value.amber { color: var(--amber); }
+.row-value.red { color: var(--red); }
+.row-actions { display: flex; gap: 0.5rem; }
+
+.row .meter { flex: 1 1 100%; }
+
+.file-btn { position: relative; overflow: hidden; }
+
+.file-btn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-btn:focus-within { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.log.out {
+  flex: none;
+  min-height: 0;
+  max-height: 12rem;
+  margin: 0 1.25rem 0.5rem;
+}
+
+.sheet-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem calc(0.75rem + var(--safe-b));
+  border-top: 1px solid var(--line);
+}
+
+.sheet-foot form { margin: 0; }
+
+/* Sign in ------------------------------------------------------------- */
+
+.login-body {
+  display: grid;
+  place-items: center;
+  padding: var(--pad);
+}
+
+.login { width: min(20rem, 100%); }
+
+.login .wordmark { font-size: 2.25rem; }
+
+.login form { display: grid; gap: 0.6rem; margin-top: 1.75rem; }
+
+.login label { font-size: 0.87rem; color: var(--soft); }
+
+.login .btn { min-height: 2.75rem; margin-top: 0.4rem; }
+
+.login .err { font-size: 0.9rem; }
+
+/* Layout -------------------------------------------------------------- */
+
+@media (max-width: 839px) {
+  /* Phones: the detail replaces the queue while open. */
+  .app:has(.detail:not([data-empty])) .side { display: none; }
+  .detail:not([data-empty]) { display: block; }
+  /* Cover beside the title, so a beets question is on screen without scrolling. */
+  .hero { grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .hero-cover .cover { width: 8rem; font-size: 2.5rem; }
+  .hero h1 { font-size: 1.3rem; }
+}
+
+@media (min-width: 840px) {
+  :root { --pad: 1.5rem; }
+  .app { grid-template-columns: minmax(320px, 26rem) minmax(0, 1fr); }
+  .side { border-right: 1px solid var(--line); }
+  .detail { display: flex; flex-direction: column; }
+  .detail[data-empty] .detail-empty { display: block; }
+  .back { display: none; }
+  .detail-body { padding-top: 1.5rem; max-width: 60rem; }
+  .hero { grid-template-columns: 13rem minmax(0, 1fr); align-items: end; }
+  .hero-cover .cover { width: 13rem; }
+  .hero h1 { font-size: 2rem; }
+}
+
+@media (min-width: 1200px) {
+  .hero { grid-template-columns: 16rem minmax(0, 1fr); }
+  .hero-cover .cover { width: 16rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter > span { transition: none; }
+}

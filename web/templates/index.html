@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>aura</title>
+  <meta name="theme-color" content="#1f1f1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="aura">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/vendor/xterm/xterm.css">
+</head>
+<body>
+  <div class="app">
+    <section class="side" aria-label="Queue">
+      <header class="bar">
+        <span class="wordmark">aura</span>
+        <button type="button" id="open-settings" class="btn quiet">
+          Settings<span id="health-flag" class="flag" hidden></span>
+        </button>
+      </header>
+
+      <form id="add-form" class="add">
+        <label class="sr-only" for="q">Search albums or paste a link</label>
+        <input id="q" type="text" placeholder="Search albums or paste a link" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button id="add-btn" class="btn primary" type="submit">Search</button>
+        <p id="add-status" class="add-status" aria-live="polite"></p>
+        <div id="search-results" class="results" hidden></div>
+      </form>
+
+      <div id="notice" class="notice" hidden>
+        <p id="notice-text"></p>
+        <button type="button" id="notice-open" class="btn small">Open settings</button>
+      </div>
+
+      <div id="jobs" class="jobs">
+        <section class="group" id="g-now" hidden>
+          <h2>Now</h2>
+          <div class="rows"></div>
+        </section>
+        <section class="group" id="g-next" hidden>
+          <h2>Up next <span class="n" id="next-count"></span></h2>
+          <div class="rows"></div>
+        </section>
+        <section class="group" id="g-past" hidden>
+          <h2>Earlier</h2>
+          <div class="rows"></div>
+        </section>
+        <p id="jobs-empty" class="empty" hidden>Nothing queued yet. Search for an album above, or paste a YouTube Music link.</p>
+      </div>
+      <button type="button" id="load-more" class="btn quiet more" hidden>Show older</button>
+    </section>
+
+    <main class="detail" id="detail" data-empty>
+      <p class="detail-empty">Choose an album to see its progress and log.</p>
+
+      <div class="detail-body">
+        <button type="button" id="close-detail" class="btn quiet back">Queue</button>
+
+        <div class="hero">
+          <div id="d-cover" class="hero-cover"></div>
+          <div class="hero-text">
+            <h1 id="d-title"></h1>
+            <p id="d-sub" class="sub"></p>
+            <p id="d-state" class="state"></p>
+            <div id="d-meter" class="meter" hidden><span></span></div>
+            <div id="d-actions" class="actions"></div>
+          </div>
+        </div>
+
+        <section id="ask" class="ask" hidden aria-live="polite">
+          <h2 id="ask-title">Beets needs an answer</h2>
+          <p id="ask-text" class="ask-text"></p>
+          <div id="ask-candidates" class="cands"></div>
+          <div id="ask-options" class="choices"></div>
+          <form id="ask-form" class="ask-form" hidden>
+            <label class="sr-only" for="ask-input">Answer</label>
+            <input id="ask-input" type="text" autocomplete="off" spellcheck="false" enterkeyhint="send">
+            <button type="submit" class="btn primary">Send</button>
+          </form>
+          <p id="ask-status" class="ask-status"></p>
+        </section>
+
+        <section id="term-wrap" class="term" hidden>
+          <div class="term-head">
+            <h2>Terminal</h2>
+            <button type="button" id="hide-term" class="btn quiet small">Hide</button>
+          </div>
+          <div id="terminal"></div>
+        </section>
+
+        <section class="logbox">
+          <div class="log-head">
+            <h2>Log</h2>
+            <button type="button" id="show-term" class="btn quiet small" hidden>Use terminal</button>
+          </div>
+          <pre id="log" class="log"></pre>
+        </section>
+        <p id="d-url" class="link-line"></p>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="settings" tabindex="-1" aria-labelledby="settings-title">
+    <form method="dialog" class="sheet-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="submit" class="btn quiet">Done</button>
+    </form>
+
+    <section class="sheet-group">
+      <h3>Downloads</h3>
+      <div id="h-tools"></div>
+      <div class="row">
+        <div class="row-text">
+          <span class="row-name">YouTube cookies</span>
+          <span id="h-cookies" class="row-value"></span>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="test-cookies" class="btn small">Test</button>
+          <label class="btn small file-btn">Replace<input id="cookie-file" type="file" accept=".txt,text/plain"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet-group">
+      <h3>Storage</h3>
+      <div id="h-disk"></div>
+    </section>
+
+    <section class="sheet-group">
+      <h3>Notifications</h3>
+      <div class="row">
+        <div class="row-text">
+          <span class="row-name">This device</span>
+          <span id="push-state" class="row-value"></span>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="push-test" class="btn small" hidden>Send test</button>
+          <button type="button" id="push-toggle" class="btn small" hidden>Turn on</button>
+        </div>
+      </div>
+    </section>
+
+    <pre id="health-out" class="log out" hidden></pre>
+
+    <div class="sheet-foot">
+      <button type="button" id="refresh-health" class="btn quiet">Check again</button>
+      <form method="post" action="/logout"><button type="submit" class="btn quiet">Sign out</button></form>
+    </div>
+  </dialog>
+
+  <script src="/static/vendor/xterm/xterm.js"></script>
+  <script src="/static/vendor/xterm/addon-fit.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

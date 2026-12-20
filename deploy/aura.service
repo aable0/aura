@@ -1,0 +1,23 @@
+# Template for /opt/aura and user "aura". scripts/install-systemd.sh fills in
+# the real folder and user; edit those lines if you copy it by hand.
+[Unit]
+Description=Aura YT Music to beets queue
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aura
+Group=aura
+WorkingDirectory=/opt/aura
+EnvironmentFile=/opt/aura/deploy/aura.env
+ExecStart=/opt/aura/aura
+Restart=on-failure
+RestartSec=3
+
+# Keep a small server responsive if a child tool misbehaves
+Nice=5
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
